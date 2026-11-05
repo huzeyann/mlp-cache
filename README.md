@@ -19,6 +19,10 @@ Requires Python 3.11 or newer. Running a real model requires a GPU.
 pip install '.[model]'
 ```
 
+Tested with PyTorch 2.13 and Transformers 5.12. Newer versions also work, but numerics can
+differ slightly: on 30 questions with PyTorch 2.15 and Transformers 5.22, the total hit
+count changed by 0.2%.
+
 ## Run a published cache
 
 Each table set has all 32 layers and shares the same 64 Routers.
