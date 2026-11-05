@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MLP Cache: A Post-hoc Memory–Compute Trade-off for Transformer Inference"
+type: software
+license: MIT
+authors:
+  - name: Huzheng Yang
+  - name: Yiqiao Huang
+  - name: Qingqiao Hu
+  - name: Dongdi Zhao
+  - name: Jiaxing Zhang
+  - name: Jianbo Shi
+  - name: Di Fu

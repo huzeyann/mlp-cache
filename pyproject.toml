@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlp-cache"
+version = "0.3.0"
+description = "Minimal build and run implementation of MLP Cache for frozen Transformers"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.5",
+    "safetensors>=0.4",
+    "huggingface-hub>=0.34",
+]
+
+[project.optional-dependencies]
+model = ["transformers>=5.5", "accelerate>=1.0", "Pillow>=10"]
+data = ["datasets>=3", "Pillow>=10"]
+test = ["pytest>=8"]
+
+[project.scripts]
+mlp-cache = "mlp_cache.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
