@@ -5,7 +5,8 @@ caches and caches you build share this layout.
 
 ```
 cache-dir/
-  configs/paper.json            optional: enabled layers of the published tables
+  SHA256SUMS                    published caches only: checksums of all files
+  configs/paper.json            published caches only: enabled layers
   routers/layer_16/
     other.safetensors           FP32 weights
     vision.safetensors

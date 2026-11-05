@@ -9,7 +9,7 @@ from pathlib import Path
 from .models import BASE_MODEL
 
 REPOSITORY = "huzey/Qwen3.5-9B-MLP-Cache"
-REVISION = "v1.1"
+REVISION = "v2"
 TABLES = {1: "cache_1gib", 4: "cache_4gib"}  # tau = 0.001 and tau = 0.003
 
 
