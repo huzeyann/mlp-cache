@@ -102,21 +102,28 @@ mlp-cache run --cache my-cache --image photo.jpg --question "What is in this ima
 
 ### What to expect
 
-We built layer 16 of Qwen3.5-9B from about one million activations on 3,427 Cauldron
-questions, then measured every table on the same held-out rows.
+A small build serves almost as many calls as the published tables and uses much less
+memory, but its answers are less accurate.
 
-| Table | τ | Hit rate | Residual NMSE | Predictor memory |
+We built layer 16 from about 1 million activations. The published tables used about 140
+million. We tested all of them on the same activations, left out of the new builds.
+
+| Table | Error limit (`--tau`) | Calls served by the table | Error on new data | Table size |
 | --- | --- | --- | --- | --- |
-| Published (`cache_4gib`) | 0.003 | 31.5% | 0.0027 | 3.93 GiB |
-| New, published Router | 0.003 | 30.9% | 0.0052 | 0.29 GiB |
-| New, new Routers, 50,000 anchors | 0.003 | 28.2% | 0.0049 | 0.27 GiB |
-| New, published Router | 0.0015 | 22.7% | 0.0024 | 0.16 GiB |
-| Published (`cache_1gib`) | 0.001 | 10.4% | 0.0005 | 0.09 GiB |
-| New, published Router | 0.001 | 18.0% | 0.0013 | 0.08 GiB |
+| Published | 0.003 | 31.5% | 0.0027 | 3.93 GiB |
+| New | 0.003 | 30.9% | 0.0052 | 0.29 GiB |
+| New, stricter limit | 0.0015 | 22.7% | 0.0024 | 0.16 GiB |
+| New, with newly trained Routers | 0.003 | 28.2% | 0.0049 | 0.27 GiB |
 
-`--tau` applies to the construction rows. With this little data, the error on new rows
-came out about 1.5 to 1.8 times higher. To stay under a target on new data, build with
-about half of it.
+- **Calls served by the table:** the MLP does not run for these calls, so higher saves more
+  computation.
+- **Error on new data:** the residual NMSE, where lower is more accurate. Calls that the
+  original MLP handles count as zero error.
+- **Routers:** the first three rows use the published Router.
+
+`--tau` limits the error on the data used for the build. With this little data, the error
+on new data came out about 1.3 to 1.7 times higher. To stay under a limit on new data, set
+`--tau` to about half of it.
 
 ## How it works
 
